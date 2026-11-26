@@ -130,7 +130,7 @@ class EventsCog(commands.Cog):
         elif sum(len(message.content) for message in messages) + 6 * len(messages) > 4000:
             contents = "Content too large to display."
         else:
-            contents = "Content: " + ''.join(f"```{message.content}```" for message in messages)
+            contents = "Content: " + ''.join(f"```{message.content}```" for message in messages if message.content != "")
         embed = error_embed(title="Messages deleted", description=f"{len(messages)} messages deleted.\n{contents}")
 
         # Attachments
